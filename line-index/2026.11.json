@@ -1,7 +1,7 @@
 {
   "line": "2026.11",
-  "counter": 31,
-  "issued-at": "2026-11-28T16:04:13Z",
+  "counter": 32,
+  "issued-at": "2026-11-28T18:08:00Z",
   "layers": [
     {
       "layer": "2026.11.0",
@@ -188,6 +188,12 @@
       "digest": "sha256:8439e75d0d093ac776a496e18050ec2a3795f3ccc28bd8b6dd8c8676035e4a0f",
       "channel": "rolling",
       "counter": 31
+    },
+    {
+      "layer": "2026.11.31",
+      "digest": "sha256:526fd3d49668a4533b99cdf350a1a564f6a2118b15ff546ed7ace233ef5ba74c",
+      "channel": "rolling",
+      "counter": 32
     }
   ]
 }
