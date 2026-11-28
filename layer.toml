@@ -99,9 +99,9 @@ registry = "oci://ghcr.io/pulseengine/covalent-layers"
 # Set by hand ahead of the scanner: the signed index naming it is
 # pulseengine-layers#106.
 [[include]]
-digest = "sha256:5f425d801c6932dd3f2ad5640f3e31b413e64f59ff2fd50f20d5c92471a188f0"
+digest = "sha256:767ec3a833fbd7cc6f1ccdf282ce05354be78340a505cc0e16c037ea49de77fe"
 realm  = "pulseengine"
-layer  = "2026.11.46"
+layer  = "2026.11.47"
 
 # The component-model tools from bytecodealliance, vouched for by PulseEngine.
 # THREE OF ITS FOUR PAYLOADS CARRY NO PROOF OF ORIGIN — wac, wkg and
