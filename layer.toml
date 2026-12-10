@@ -72,7 +72,12 @@
 # v0.46.0, not v0.45.0: VARVE_REGISTRY_AUTH goes only to the pinned realm's
 # registry origin, a mirror cannot pass against less than the primary proved
 # earlier in the same run, and the producer reads back what it writes.
-version = "v0.46.0"
+# v0.48.3, not v0.46.0: the scan answers with an upstream's highest stable
+# release in the newest tag's family, not GitHub's "latest" (varve#428,
+# varve#432), and reports a prerelease-only upstream instead of failing.
+# Measured 2026-12-10: the v0.48.3 `plan` accepts this file with only the
+# version line changed.
+version = "v0.48.3"
 
 [realm]
 name     = "covalent"
