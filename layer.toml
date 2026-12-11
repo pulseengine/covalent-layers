@@ -133,6 +133,6 @@ layer  = "2026.11.50"
 # 21 tools match). Set by hand ahead of the scanner: the signed index naming
 # it is wasm-layers#86.
 [[include]]
-digest = "sha256:defc384bd234ab17f83b6389dd7fd70ee20f4652db077c83a0c896578580a187"
+digest = "sha256:2a8b8bd14f5310f99e9c4416ce8ae173acd78e2e0d95dde68c1e3624182762cb"
 realm  = "pulseengine-wasm"
-layer  = "2026.12.3"
+layer  = "2026.12.4"
