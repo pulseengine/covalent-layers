@@ -110,9 +110,9 @@ registry = "oci://ghcr.io/pulseengine/covalent-layers"
 # and is the one `varve install` prints, verified 2026-12-18 (signature OK, 21
 # tools match). It carries warte 1.6.84, where 2026.11.50 had 1.6.61.
 [[include]]
-digest = "sha256:077c17d84c1028413bd5da58688b98463515f23bac9d4e3ef193e74cccbc4e29"
+digest = "sha256:38c226896718c65ba705e9370f2037fe1a3130164f009643ab388cf646c17d95"
 realm  = "pulseengine"
-layer  = "2026.12.17"
+layer  = "2026.12.18"
 
 # The component-model tools from bytecodealliance, vouched for by PulseEngine.
 # THREE OF ITS FOUR PAYLOADS CARRY NO PROOF OF ORIGIN — wac, wkg and
@@ -139,6 +139,6 @@ layer  = "2026.12.17"
 # 21 tools match). Set by hand ahead of the scanner: the signed index naming
 # it is wasm-layers#86.
 [[include]]
-digest = "sha256:99f0c2c471669c9d278088cc39222b1bf2391150fbf90c7a77ac271ff18b5419"
+digest = "sha256:916b412796b79298634a6bf726ea5a6d33772df5df8cd6b9fcd9013b734dca42"
 realm  = "pulseengine-wasm"
-layer  = "2026.12.6"
+layer  = "2026.12.7"
