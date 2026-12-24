@@ -44,6 +44,9 @@ jobs:
 
       - name: Install oras
         uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965 # v2.0.5
+        with:
+          # Named here so that an update of the action does not move oras.
+          version: 1.5.0
 
       - name: Read the pins out of layer.toml
         id: pins
