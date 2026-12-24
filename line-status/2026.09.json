@@ -1,0 +1,38 @@
+{
+  "line": "2026.09",
+  "counter": 2,
+  "issued-at": "2027-01-04T08:00:00Z",
+  "support-until": "2026-10-30",
+  "known-problems": [
+    {
+      "id": "GHSA-hcpp-639v-fw55",
+      "title": "kiln up to 0.7.3 can hide a failed system call from a program and hand it default values instead (fixed in 0.8.0)",
+      "severity": "low",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "kiln: use 0.9.1 for core modules (in layer covalent 2026.11.31, https://github.com/pulseengine/kiln/releases/tag/v0.9.1), and wasmtime 52.0.1 for components, because kiln has other known faults with them.",
+      "detection": "https://github.com/pulseengine/kiln/security/advisories/GHSA-hcpp-639v-fw55"
+    },
+    {
+      "id": "GHSA-c54x-6ch8-hwjj",
+      "title": "kiln up to 0.7.2 can overwrite data in the memory of the program it runs (fixed in 0.7.3)",
+      "severity": "medium",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "kiln: use 0.9.1 for core modules (in layer covalent 2026.11.31, https://github.com/pulseengine/kiln/releases/tag/v0.9.1), and wasmtime 52.0.1 for components, because kiln has other known faults with them.",
+      "detection": "https://github.com/pulseengine/kiln/security/advisories/GHSA-c54x-6ch8-hwjj"
+    },
+    {
+      "id": "COVALENT-LAYERS-2026.09-WITNESS-WASMTIME",
+      "title": "witness up to 0.46.2 has a wasmtime with critical security faults built in",
+      "severity": "critical",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Don't run programs you don't trust with it. Update to 0.46.4 or newer (in layer covalent 2026.12.6). Its MC/DC results still have the known fault described on the release page: https://github.com/pulseengine/witness/releases/tag/v0.46.4",
+      "detection": "witness 0.43.0 (wasmtime 47.0.3): https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wpp4-fx5c-2pjv https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7 https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm (arm64 only) https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-32h6-97mm-8q3c"
+    }
+  ]
+}
