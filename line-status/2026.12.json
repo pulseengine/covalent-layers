@@ -1,6 +1,6 @@
 {
   "line": "2026.12",
-  "counter": 13,
+  "counter": 14,
   "issued-at": "2027-01-04T08:00:00Z",
   "support-until": "2027-01-23",
   "known-problems": [
@@ -49,6 +49,27 @@
       ],
       "workaround": "Don't run programs you don't trust with it. Update to 0.46.4 or newer (in layer covalent 2026.12.6). Its MC/DC results still have the known fault described on the release page: https://github.com/pulseengine/witness/releases/tag/v0.46.4",
       "detection": "witness 0.46.2 (wasmtime 50.0.3): https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wpp4-fx5c-2pjv https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7"
+    },
+    {
+      "id": "GHSA-jr2g-c8hq-mcrx",
+      "title": "sieve up to 0.5.0 can skip a CI job although the change affects it (fixed in 0.6.0)",
+      "severity": "high",
+      "affected": [
+        "2026.12.0",
+        "2026.12.1",
+        "2026.12.2",
+        "2026.12.3",
+        "2026.12.4",
+        "2026.12.5",
+        "2026.12.6",
+        "2026.12.7",
+        "2026.12.8",
+        "2026.12.9",
+        "2026.12.10",
+        "2026.12.11"
+      ],
+      "workaround": "Use sieve 0.6.0 (https://github.com/pulseengine/sieve/releases/tag/v0.6.0), which says run for every job, and check your job conditions as the notice describes. If you can't update yet, make sieve say run for every job: in sieve.toml, section [run_all], set prefixes = [\"\"]. This helps only against the first of the three causes in the notice (a wrong skip without an attacker). It does not protect against a pull request made to cause a skip, or against a crafted file name. `sieve check-graph` can fail with this setting.",
+      "detection": "https://github.com/pulseengine/sieve/security/advisories/GHSA-jr2g-c8hq-mcrx"
     }
   ]
 }
