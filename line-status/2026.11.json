@@ -1,6 +1,6 @@
 {
   "line": "2026.11",
-  "counter": 36,
+  "counter": 37,
   "issued-at": "2027-01-04T08:00:00Z",
   "support-until": "2026-12-28",
   "known-problems": [
@@ -211,6 +211,49 @@
       ],
       "workaround": "Use sieve 0.6.0 (https://github.com/pulseengine/sieve/releases/tag/v0.6.0), which says run for every job, and check your job conditions as the notice describes. If you can't update yet, make sieve say run for every job: in sieve.toml, section [run_all], set prefixes = [\"\"]. This helps only against the first of the three causes in the notice (a wrong skip without an attacker). It does not protect against a pull request made to cause a skip, or against a crafted file name. `sieve check-graph` can fail with this setting.",
       "detection": "https://github.com/pulseengine/sieve/security/advisories/GHSA-jr2g-c8hq-mcrx"
+    },
+    {
+      "id": "GHSA-m23h-4866-jmhj",
+      "title": "synth up to 0.92.1 can compile a valid module for ARM to wrong code without an error (fixed in 0.92.2)",
+      "severity": "high",
+      "affected": [
+        "2026.11.0",
+        "2026.11.1",
+        "2026.11.2",
+        "2026.11.3",
+        "2026.11.4",
+        "2026.11.5",
+        "2026.11.6",
+        "2026.11.7",
+        "2026.11.8",
+        "2026.11.9",
+        "2026.11.10",
+        "2026.11.11",
+        "2026.11.12",
+        "2026.11.13",
+        "2026.11.14",
+        "2026.11.15",
+        "2026.11.16",
+        "2026.11.17",
+        "2026.11.18",
+        "2026.11.19",
+        "2026.11.20",
+        "2026.11.21",
+        "2026.11.22",
+        "2026.11.23",
+        "2026.11.24",
+        "2026.11.25",
+        "2026.11.26",
+        "2026.11.27",
+        "2026.11.28",
+        "2026.11.29",
+        "2026.11.30",
+        "2026.11.31",
+        "2026.11.32",
+        "2026.11.33"
+      ],
+      "workaround": "This is about code that synth compiles for ARM (Cortex-M and Cortex-R5). The release page also names a few RISC-V cases to rebuild: https://github.com/pulseengine/synth/releases/tag/v0.92.2. Don't wait for a new layer: run `cargo install synth-cli --version 0.92.2`. Then call the new synth by its full path, normally ~/.cargo/bin/synth, also in your build files: with varve's shims first on your PATH, as `varve env` puts them, plain `synth` still runs the old one from this layer, and `varve run synth` always does. `~/.cargo/bin/synth --version` must print 0.92.2. Then rebuild ALL ARM images and objects and test them again. Don't mix old and new objects. 0.92.2 does not clear RAM when an image starts, and it refuses some modules that older versions compiled. Support for line 2026.11 ends on 28 December 2026 and the line gets no new layer. The repaired synth will come only in a layer of a newer line.",
+      "detection": "synth in these layers: 0.89.0 (2026.11.0 to 2026.11.2), 0.90.0 (2026.11.3 to 2026.11.23), 0.91.0 (2026.11.24 to 2026.11.33): https://github.com/pulseengine/synth/security/advisories/GHSA-m23h-4866-jmhj"
     }
   ]
 }
