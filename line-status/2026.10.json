@@ -103,6 +103,54 @@
       ],
       "workaround": "Don't run programs you don't trust with it. Update to 0.46.4 or newer (in layer covalent 2026.12.6). Its MC/DC results still have the known fault described on the release page: https://github.com/pulseengine/witness/releases/tag/v0.46.4",
       "detection": "witness 0.43.0 (wasmtime 47.0.3), 0.44.0 (wasmtime 48.0.1), 0.45.0 (wasmtime 49.0.3): https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wpp4-fx5c-2pjv https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7 https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm (arm64 only) https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-32h6-97mm-8q3c"
+    },
+    {
+      "id": "GHSA-hgc3-4c47-8rjj",
+      "title": "kiln up to 0.9.1 can give a fused component another component's memory, and runs invalid modules without checking them (fixed in 0.10.0)",
+      "severity": "high",
+      "affected": [
+        "2026.10.0",
+        "2026.10.1",
+        "2026.10.2",
+        "2026.10.3",
+        "2026.10.4",
+        "2026.10.5",
+        "2026.10.6",
+        "2026.10.7",
+        "2026.10.8",
+        "2026.10.9",
+        "2026.10.10",
+        "2026.10.11",
+        "2026.10.12",
+        "2026.10.13",
+        "2026.10.14"
+      ],
+      "workaround": "Use kiln 0.10.0 from its release page until a layer has it: https://github.com/pulseengine/kiln/releases/tag/v0.10.0. It refuses components that aren't fused; the page says what else changes. If you can't update yet: run a module fused from several components only with the map meld writes: `meld fuse a.wasm b.wasm -o out.wasm --emit-import-map out.json`, then `kiln --import-map out.json out.wasm`. kiln before 0.7.3 doesn't have this option; don't run such modules with it. Check other people's modules with `wasm-tools validate` first. Run components that aren't fused with wasmtime 51.0.2, or 52.0.1 or newer, not with kiln.",
+      "detection": "kiln in these layers: 0.5.0 (2026.10.0 to 2026.10.3), 0.6.0 (2026.10.4 to 2026.10.12), 0.7.0 (2026.10.13 to 2026.10.14): https://github.com/pulseengine/kiln/security/advisories/GHSA-hgc3-4c47-8rjj"
+    },
+    {
+      "id": "GHSA-j3wm-26pw-77cf",
+      "title": "kiln up to 0.9.1 doesn't apply --fuel and --memory to components that weren't fused (fixed in 0.10.0)",
+      "severity": "medium",
+      "affected": [
+        "2026.10.0",
+        "2026.10.1",
+        "2026.10.2",
+        "2026.10.3",
+        "2026.10.4",
+        "2026.10.5",
+        "2026.10.6",
+        "2026.10.7",
+        "2026.10.8",
+        "2026.10.9",
+        "2026.10.10",
+        "2026.10.11",
+        "2026.10.12",
+        "2026.10.13",
+        "2026.10.14"
+      ],
+      "workaround": "Use kiln 0.10.0 from its release page until a layer has it. If you can't update yet: with kiln 0.7.3 or newer, fuse the component first: `meld fuse in.wasm -o out.wasm --emit-import-map out.json`, then `kiln --fuel 1000000 --memory 2097152 --import-map out.json out.wasm`. Give both limits as plain numbers. Or run it with wasmtime 51.0.2, or 52.0.1 or newer, and its own limits. If you don't trust a program, don't rely on kiln's two limits alone.",
+      "detection": "kiln in these layers: 0.5.0 (2026.10.0 to 2026.10.3), 0.6.0 (2026.10.4 to 2026.10.12), 0.7.0 (2026.10.13 to 2026.10.14): https://github.com/pulseengine/kiln/security/advisories/GHSA-j3wm-26pw-77cf"
     }
   ]
 }
