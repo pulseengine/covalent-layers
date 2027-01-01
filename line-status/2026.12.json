@@ -140,6 +140,40 @@
       ],
       "workaround": "Use kiln 0.10.0 from its release page until a layer has it. If you can't update yet: with kiln 0.7.3 or newer, fuse the component first: `meld fuse in.wasm -o out.wasm --emit-import-map out.json`, then `kiln --fuel 1000000 --memory 2097152 --import-map out.json out.wasm`. Give both limits as plain numbers. Or run it with wasmtime 51.0.2, or 52.0.1 or newer, and its own limits. If you don't trust a program, don't rely on kiln's two limits alone.",
       "detection": "kiln in these layers: 0.9.1 (2026.12.0 to 2026.12.13): https://github.com/pulseengine/kiln/security/advisories/GHSA-j3wm-26pw-77cf"
+    },
+    {
+      "id": "GHSA-22gv-9c2g-fwxc",
+      "title": "ordeal up to 0.39.1 can misread strings in SMT-LIB text and give a wrong unsat or a wrong sat (fixed in 0.39.3)",
+      "severity": "high",
+      "affected": [
+        "2026.12.0",
+        "2026.12.1",
+        "2026.12.2",
+        "2026.12.3",
+        "2026.12.4",
+        "2026.12.5",
+        "2026.12.6",
+        "2026.12.7",
+        "2026.12.8",
+        "2026.12.9",
+        "2026.12.10",
+        "2026.12.11"
+      ],
+      "workaround": "This affects you only if you give ordeal SMT-LIB text (`ordeal check`, `ordeal verus` or the `ordeal::smtlib` module). The risk is in text that somebody else wrote. Use ordeal 0.39.3 (in layer pulseengine 2026.12.24 and newer, covalent 2026.12.12 and newer) and run the check again for text you did not write or print yourself. Re-checking an old certificate does not find the mistake.",
+      "detection": "https://github.com/pulseengine/ordeal/security/advisories/GHSA-22gv-9c2g-fwxc"
+    },
+    {
+      "id": "GHSA-mw6x-j427-5ppw",
+      "title": "zwinger up to 0.1.8 can let a session on Linux send to other programs' datagram sockets (fixed in 0.1.9)",
+      "severity": "medium",
+      "affected": [
+        "2026.12.6",
+        "2026.12.7",
+        "2026.12.8",
+        "2026.12.9"
+      ],
+      "workaround": "This affects Linux kernels with a Landlock ABI below 9 (`zwinger run` prints the ABI when it starts) when the profile keeps `unix_sockets: confined`, the default. macOS is not affected. Use zwinger 0.1.9 (in layer pulseengine 2026.12.20 and newer, covalent 2026.12.10 and newer). We know of no profile setting that closes this in older versions.",
+      "detection": "https://github.com/pulseengine/zwinger/security/advisories/GHSA-mw6x-j427-5ppw"
     }
   ]
 }

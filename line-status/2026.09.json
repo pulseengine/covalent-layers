@@ -53,6 +53,89 @@
       ],
       "workaround": "Use kiln 0.10.0 from its release page until a layer has it. If you can't update yet: with kiln 0.7.3 or newer, fuse the component first: `meld fuse in.wasm -o out.wasm --emit-import-map out.json`, then `kiln --fuel 1000000 --memory 2097152 --import-map out.json out.wasm`. Give both limits as plain numbers. Or run it with wasmtime 51.0.2, or 52.0.1 or newer, and its own limits. If you don't trust a program, don't rely on kiln's two limits alone.",
       "detection": "kiln in these layers: 0.5.0 (2026.09.0): https://github.com/pulseengine/kiln/security/advisories/GHSA-j3wm-26pw-77cf"
+    },
+    {
+      "id": "GHSA-j5qg-m9pq-2q88",
+      "title": "meld <= 0.61.0: --memory shared --address-rebase could discard a component's address rebasing, causing cross-component memory corruption (fixed in meld 0.62.0)",
+      "severity": "medium",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Avoid --memory shared together with --address-rebase, or move to a layer carrying meld 0.62.0 or later."
+    },
+    {
+      "id": "GHSA-m23h-4866-jmhj",
+      "title": "synth up to 0.92.1 can compile a valid module for ARM to wrong code without an error (fixed in 0.92.2)",
+      "severity": "high",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "This is about code that synth compiles for ARM (Cortex-M and Cortex-R5). The release page also names a few RISC-V cases to rebuild: https://github.com/pulseengine/synth/releases/tag/v0.92.2. Don't wait for a new layer: run `cargo install synth-cli --version 0.92.2`. Then call the new synth by its full path, normally ~/.cargo/bin/synth, also in your build files: with varve's shims first on your PATH, as `varve env` puts them, plain `synth` still runs the old one from this layer, and `varve run synth` always does. `~/.cargo/bin/synth --version` must print 0.92.2. Then rebuild ALL ARM images and objects and test them again. Don't mix old and new objects. 0.92.2 does not clear RAM when an image starts, and it refuses some modules that older versions compiled.",
+      "detection": "synth in these layers: 0.72.0 (2026.09.0): https://github.com/pulseengine/synth/security/advisories/GHSA-m23h-4866-jmhj"
+    },
+    {
+      "id": "GHSA-xfxf-qxr3-435x",
+      "title": "ordeal < 0.22.1: shifts and rotations at non-power-of-two bit-widths are mis-encoded, so satisfiable formulas can be reported unsatisfiable (fixed in ordeal 0.22.1)",
+      "severity": "high",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "None inside this layer. Move to a layer carrying ordeal 0.22.1 or later (covalent 2026.10.0 onwards)."
+    },
+    {
+      "id": "GHSA-22gv-9c2g-fwxc",
+      "title": "ordeal up to 0.39.1 can misread strings in SMT-LIB text and give a wrong unsat or a wrong sat (fixed in 0.39.3)",
+      "severity": "high",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "This affects you only if you give ordeal SMT-LIB text (`ordeal check`, `ordeal verus` or the `ordeal::smtlib` module). The risk is in text that somebody else wrote. Use ordeal 0.39.3 (in layer pulseengine 2026.12.24 and newer, covalent 2026.12.12 and newer) and run the check again for text you did not write or print yourself. Re-checking an old certificate does not find the mistake.",
+      "detection": "https://github.com/pulseengine/ordeal/security/advisories/GHSA-22gv-9c2g-fwxc"
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "title": "wsc 0.11.0 embeds rustls 0.23.34: TLS 1.3 handshake messages incorrectly accepted across encryption level boundaries (GHSA-2mjx-qc3c-rqvc; fixed in rustls 0.23.45)",
+      "severity": "medium",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Use wsc 0.12.0 or newer (in layer pulseengine 2026.10.33 and newer, covalent 2026.10.12 and newer): it is built on rustls 0.23.46."
+    },
+    {
+      "id": "RUSTSEC-2026-0295",
+      "title": "loom 1.4.1 embeds z3 0.19.6: Memory corruption bug on `ApplyResult` type",
+      "severity": "medium",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Use loom 1.5.0 or newer (in layer pulseengine 2026.11.4 and newer, covalent 2026.11.3 and newer): it is built with z3 0.22.0 or newer."
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "title": "wsc 0.11.0 embeds rustls 0.23.34: Debug impls for client session values expose TLS secrets (GHSA-c8m5-c952-6cm4; fixed in rustls 0.23.46)",
+      "severity": "medium",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Use wsc 0.12.0 or newer (in layer pulseengine 2026.10.33 and newer, covalent 2026.10.12 and newer): it is built on rustls 0.23.46."
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "title": "wsc 0.11.0 embeds rustls 0.23.34: Brotli certificate decompression can allocate up to 1 GiB before authentication (GHSA-h2v8-394m-p7vv; fixed in rustls 0.23.46)",
+      "severity": "low",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Use wsc 0.12.0 or newer (in layer pulseengine 2026.10.33 and newer, covalent 2026.10.12 and newer): it is built on rustls 0.23.46."
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "title": "wsc 0.11.0 embeds rustls 0.23.34: an unauthenticated ServerHello can downgrade later connections to classical key exchange (GHSA-w44r-93j7-qv28; fixed in rustls 0.23.46)",
+      "severity": "low",
+      "affected": [
+        "2026.09.0"
+      ],
+      "workaround": "Use wsc 0.12.0 or newer (in layer pulseengine 2026.10.33 and newer, covalent 2026.10.12 and newer): it is built on rustls 0.23.46."
     }
   ]
 }
